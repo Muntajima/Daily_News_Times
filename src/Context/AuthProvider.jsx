@@ -26,16 +26,23 @@ const AuthProvider = ({ children }) => {
         return signInWithPopup(auth, googleProvider);
     }
 
-    const signIn = (email, password) => {
+    const signIn = async (email, password) => {
         setLoading(true);
-        return signInWithEmailAndPassword(auth, email, password)
+        try {
+            return await signInWithEmailAndPassword(auth, email, password);
+        } finally {
+            setLoading(false);
+        }
     }
 
     const userLogout = async () => {
         setLoading(true);
-        await signOut(auth);
-        setUser(null);
-        setLoading(false);
+        try {
+            await signOut(auth);
+            setUser(null);
+        } finally {
+            setLoading(false);
+        }
     }
 
     const updateUserProfile = async (displayName, photoURL) => {
