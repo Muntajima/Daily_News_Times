@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import Select from "react-select";
 import useAxiosPublic from "../../hooks/useAxiosPublic";
 import AuthContext from "../../../Context/AuthContext";
+import SaveArticleButton from "../../../components/SaveArticleButton";
 
 const AllArticles = () => {
     const [articles, setArticles] = useState([]);
@@ -117,7 +118,10 @@ const AllArticles = () => {
                                 alt={article.title}
                                 className="w-full h-48 object-cover rounded mb-4"
                             />
-                            <h3 className="text-xl font-bold mb-2">{article.title}</h3>
+                            <div className="flex items-start justify-between gap-3 mb-2">
+                                <h3 className="text-xl font-bold">{article.title}</h3>
+                                <SaveArticleButton article={article} />
+                            </div>
                             <p className="text-sm text-gray-600 mb-2">{article.publisher}</p>
                             <p className="text-sm text-gray-700 mb-4">{article.description}</p>
 

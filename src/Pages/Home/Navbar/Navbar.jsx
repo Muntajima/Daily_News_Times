@@ -5,9 +5,12 @@ import { useContext, useEffect, useState } from "react";
 import { FaFacebook, FaGithub, FaLinkedin, FaPhone } from "react-icons/fa";
 import AuthContext from "../../../Context/AuthContext";
 import { toast } from "react-toastify";
+import { Bookmark } from "lucide-react";
+import { useSavedArticles } from "../../hooks/useSavedArticles";
 
 const Navbar = () => {
     const { user, userLogout } = useContext(AuthContext);
+    const savedArticles = useSavedArticles();
     const [theme, setTheme] = useState('light')
     const handleTheme = () => {
         setTheme(theme === 'light' ? 'dark' : 'light')
@@ -80,9 +83,19 @@ const Navbar = () => {
 
                 </div>
                 <div className="navbar-center">
-                    <img src={name} className="w-72" />
+                    <img src={name} className="w-36 sm:w-72" />
                 </div>
                 <div className="navbar-end">
+                    <NavLink
+                        to="/saved-articles"
+                        className="btn btn-ghost btn-sm gap-1 px-1 sm:px-3"
+                        aria-label={`Saved articles (${savedArticles.length})`}
+                        title="Saved articles"
+                    >
+                        <Bookmark size={18} fill={savedArticles.length ? "currentColor" : "none"} aria-hidden="true" />
+                        <span className="hidden sm:inline">Saved</span>
+                        {savedArticles.length > 0 && <span>{savedArticles.length}</span>}
+                    </NavLink>
                     <button className="btn btn-ghost btn-circle">
                         <Link to='/contact-us'><FaPhone /></Link>
                     </button>

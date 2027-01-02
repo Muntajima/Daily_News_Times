@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import useAxiosSecure from "../hooks/useAxiosSecure";
+import SaveArticleButton from "../../components/SaveArticleButton";
 
 const Details = () => {
 
@@ -54,7 +55,10 @@ const Details = () => {
             className=""/>
         </figure>
         <div className="card-body w-2/3">
-          <h2 className="card-title">{news.title}</h2>
+          <div className="flex items-start justify-between gap-3">
+            <h2 className="card-title">{news.title}</h2>
+            <SaveArticleButton article={news} />
+          </div>
           <p>{news.description}</p>
           <div className="flex justify-between px-4">
             <h3><strong>Publisher:</strong> {news.publisher}</h3>

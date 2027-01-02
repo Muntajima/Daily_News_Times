@@ -15,6 +15,7 @@ import AllUser from "../Pages/DashBoard/AllUser/AllUser";
 import AllArticle from "../Pages/DashBoard/AllUser/AllArticle/AllArticle";
 import AllPublishers from "../Pages/DashBoard/AllUser/Publishers/AllPublishers";
 import AllNews from "../Pages/Home/AllNews/AllNews";
+import SavedArticles from "../Pages/SavedArticles/SavedArticles";
 import Details from "../Pages/Details/Details";
 import Payment from "../Pages/Payment/Payment";
 import AdminHome from "../Pages/DashBoard/AllUser/AdminHome/AdminHome";
@@ -83,6 +84,10 @@ const router = createBrowserRouter([
       {
         path: 'allnews',
         element: <AllNews />
+      },
+      {
+        path: 'saved-articles',
+        element: <SavedArticles />
       },
       {
         path: '/news/:id',

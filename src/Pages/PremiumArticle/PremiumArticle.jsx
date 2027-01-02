@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import useAxiosSecure from "../hooks/useAxiosSecure";
 import { useNavigate } from "react-router-dom";
+import SaveArticleButton from "../../components/SaveArticleButton";
 
 
 const PremiumArticle = () => {
@@ -27,7 +28,10 @@ const PremiumArticle = () => {
                     {premiumArticles.map((article) => (
                         <div key={article._id} className="border rounded-lg p-4">
                             <img src={article.image} alt={article.title} className="w-full h-40 object-cover rounded-lg mb-4" />
-                            <h2 className="text-xl font-semibold">{article.title}</h2>
+                            <div className="flex items-start justify-between gap-3">
+                                <h2 className="text-xl font-semibold">{article.title}</h2>
+                                <SaveArticleButton article={article} />
+                            </div>
                             <p className="text-sm text-gray-500">{article.publisher}</p>
                             <p className="text-gray-700 mt-2">{article.description.substring(0, 150)}...</p>
                             <button

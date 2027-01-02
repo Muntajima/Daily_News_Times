@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import SaveArticleButton from '../../../components/SaveArticleButton';
 
 const TrandingPost = () => {
     const [news, setNews] = useState([]);
@@ -26,7 +27,10 @@ const TrandingPost = () => {
                         <div className="hero-content text-neutral-content text-center">
                             <div className="max-w-md">
                                 <h1 className="mb-5 text-xl font-bold">{items.title}</h1>
-                                <Link to={`/news/${items._id}`}><button className="btn btn-ghost text-sm">View Detail</button></Link>
+                                <div className="flex items-center justify-center gap-2">
+                                    <Link to={`/news/${items._id}`} className="btn btn-ghost btn-sm">View Detail</Link>
+                                    <SaveArticleButton article={items} />
+                                </div>
                             </div>
                         </div>
                     </div>
